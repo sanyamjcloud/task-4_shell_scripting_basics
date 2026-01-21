@@ -1,12 +1,11 @@
-# Backup cleanup script
+# Shell Scripting Tasks
 
-This repository contains a shell script that:
-- creates backup of log files
-- removes backup older than 7 days
-- demonstrates use of variables and automation
+This repository contains shell scripts demonstrating:
+- System information script
+- Use of variables, conditionals, and loops
+- Automated backup and cleanup task
 
 ## How to run
 ```bash
-
-chmod +x backup_cleanup.sh
-./backup_cleanup.sh
+chmod +x *.sh
+./script_name.sh
