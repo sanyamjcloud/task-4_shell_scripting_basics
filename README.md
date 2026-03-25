@@ -1,140 +1,127 @@
-# Bash Shell Scripting Automation
+# Linux File Compression and Backup Automation
 
 ## Overview
 
-This repository contains Bash scripts designed to automate common system administration and DevOps tasks on Linux systems. The focus is on reducing manual effort through reusable and efficient shell scripting.
+This repository demonstrates file compression and backup strategies in Linux using command-line utilities and automation techniques. The objective is to efficiently manage storage and ensure data safety through periodic backups.
 
 ## Objectives
 
-* Automate repetitive Linux tasks
-* Understand shell scripting fundamentals in real scenarios
-* Improve operational efficiency using command-line tools
+* Perform file compression using standard Linux tools
+* Automate backup processes
+* Manage disk space effectively
+* Understand archival strategies
 
 ## Environment
 
-* OS: Linux (Ubuntu preferred)
-* Shell: Bash
-* Tools: coreutils, cron (optional)
+* OS: Linux (Ubuntu)
+* Tools: tar, gzip, cron
 
-## Scripts Included
+## Key Operations
 
-### 1. System Information Script
+### 1. File Compression using tar and gzip
 
-Displays system-level details:
-
-* Hostname
-* Uptime
-* Disk usage
-* Memory usage
+Create a compressed archive:
 
 ```bash
-./system_info.sh
+tar -czvf backup.tar.gz /path/to/directory
+```
+
+Extract a compressed archive:
+
+```bash
+tar -xzvf backup.tar.gz
 ```
 
 ---
 
-### 2. File Backup Automation
+### 2. Automated Backup Script
 
-Creates compressed backups of directories.
+Script to compress and store backups:
 
-```bash
-./backup.sh /path/to/source /path/to/destination
+```bash id="7c9r8w"
+./backup.sh /source/path /backup/path
 ```
 
 **Example:**
 
-```bash
+```bash id="b3z9da"
 ./backup.sh /home/ubuntu/data /home/ubuntu/backups
 ```
 
 ---
 
-### 3. User Management Script
+### 3. Scheduled Backups using Cron
 
-Automates user creation.
+Edit crontab:
 
-```bash
-sudo ./create_user.sh username
+```bash id="f1k0pl"
+crontab -e
 ```
 
----
+Add job (daily backup at 2 AM):
 
-### 4. Log Cleanup Script
-
-Removes old log files to free disk space.
-
-```bash
-./cleanup_logs.sh /var/log 7
+```bash id="q2mz1c"
+0 2 * * * /path/to/backup.sh /source/path /backup/path
 ```
-
-(Deletes logs older than 7 days)
 
 ---
 
 ## Project Structure
 
-```bash
-scripts/
-│── system_info.sh
-│── backup.sh
-│── create_user.sh
-│── cleanup_logs.sh
+```bash id="p7n6xt"
+backup.sh
 ```
 
-## How to Run
+## How to Use
 
 ### Step 1: Clone Repository
 
-```bash
+```bash id="m5w1re"
 git clone <repo-url>
-cd bash-shell-scripting-automation
+cd linux-file-compression-backup-automation
 ```
 
-### Step 2: Grant Permissions
+### Step 2: Grant Execution Permission
 
-```bash
-chmod +x *.sh
+```bash id="t8v3ys"
+chmod +x backup.sh
 ```
 
-### Step 3: Execute Scripts
+### Step 3: Run Script
 
-```bash
-./script_name.sh
+```bash id="d4l2kp"
+./backup.sh /source/path /backup/path
 ```
 
 ## Sample Output
 
-**Disk Usage:**
-
-```bash
-Filesystem      Size  Used Avail Use%
-/dev/xvda1       20G  5.2G   15G   26%
+```bash id="l9x8qr"
+backup_2026-03-26.tar.gz created successfully
 ```
 
-(Add your actual terminal screenshots here)
+(Add actual terminal screenshots here)
 
 ## Key Concepts Covered
 
-* Bash scripting syntax
-* Variables and arguments
-* Conditional statements
-* File and process handling
-* Automation using scripts
+* File compression and archiving
+* Backup strategies in Linux
+* Task scheduling using cron
+* Disk space optimization
 
 ## Real-World Use Cases
 
-* Scheduled backups using cron jobs
-* Automated server maintenance
-* Log rotation and cleanup
-* User provisioning in Linux environments
+* Daily server backups
+* Log archival
+* Data retention management
+* Disaster recovery preparation
 
 ## Possible Enhancements
 
-* Add logging mechanism for scripts
-* Integrate with cron for scheduling
-* Add error handling and alerts
-* Convert scripts into reusable CLI tools
+* Add incremental backups
+* Implement retention policy (auto-delete old backups)
+* Add logging for backup status
+* Send alerts on failure
 
 ## Conclusion
 
-This project demonstrates practical usage of Bash scripting for automating essential DevOps and system administration tasks in a Linux environment.
+This project demonstrates practical implementation of file compression and automated backup processes, which are critical for maintaining system reliability and data integrity in production environments.
